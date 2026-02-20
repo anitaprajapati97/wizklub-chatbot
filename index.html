@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WizKlub – Future-Ready STEM Education for Kids | Robotics, Coding & AI</title>
+    <meta name="description"
+        content="WizKlub empowers children aged 6–15 with future-ready skills in Coding, AI, Robotics and Critical Thinking. Join 1 Lakh+ students. Book a FREE demo today!" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ===== BACKGROUND ===== -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+
+    <!-- ===== ANNOUNCEMENT BAR ===== -->
+    <div class="announcement-bar">
+        🎉 <strong>Limited Offer:</strong> FREE Demo Session + ₹500 off first month — <a href="#"
+            onclick="toggleChat()">Chat with WizBot to claim →</a>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <div class="logo-mark">
+                <span class="logo-w">W</span><span class="logo-rest">iz</span><span class="logo-k">K</span><span
+                    class="logo-rest2">lub</span>
+            </div>
+            <div class="logo-tag">by Futurz</div>
+        </div>
+        <div class="nav-links">
+            <div class="nav-dropdown">
+                <a href="#" class="nav-link">Futurz for Schools ▾</a>
+            </div>
+            <a href="#programs" class="nav-link">Programs ▾</a>
+            <a href="#" class="nav-link">Competitions</a>
+            <a href="#testimonials" class="nav-link">Success Stories</a>
+            <a href="#" class="nav-link">Our Story ▾</a>
+        </div>
+        <div class="nav-right">
+            <a href="tel:18008909044" class="nav-phone">📞 1800-890-9044</a>
+            <a href="dashboard.html" class="nav-cta">📊 Dashboard</a>
+            <a href="#" class="nav-login">Log In</a>
+        </div>
+        <button class="nav-mobile-menu" onclick="toggleMobileMenu()" id="mobileMenuBtn"
+            aria-label="Open menu">☰</button>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">🚀 India's #1 Innovation Platform for Kids</div>
+            <h1 class="hero-title">
+                Does it still feel like<br />
+                <span class="hero-highlight">'Something is Missing'?</span>
+            </h1>
+            <p class="hero-subtitle">
+                After tuitions, extra classes, hobby classes — morning to evening, 7 days a week.
+                WizKlub fills the gap with <strong>Robotics, Coding, AI &amp; Critical Thinking</strong> for ages 6–15.
+            </p>
+            <div class="hero-actions">
+                <button class="btn-primary pulse-btn" onclick="toggleChat()" id="heroCtaBtn">
+                    💬 Book FREE Demo Now
+                </button>
+                <a href="#programs" class="btn-outline">Explore Programs →</a>
+            </div>
+            <div class="hero-trust">
+                <div class="trust-item">✅ No Credit Card Required</div>
+                <div class="trust-item">✅ 30-Min Live Demo Session</div>
+                <div class="trust-item">✅ Expert Educator</div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-num" data-count="100000">0</div>
+                    <div class="stat-lbl">Students</div>
+                </div>
+                <div class="stat-sep"></div>
+                <div class="stat-item">
+                    <div class="stat-num" data-count="1000">0</div>
+                    <div class="stat-lbl">Certified Instructors</div>
+                </div>
+                <div class="stat-sep"></div>
+                <div class="stat-item">
+                    <div class="stat-num" data-count="500">0</div>
+                    <div class="stat-lbl">Partner Schools</div>
+                </div>
+                <div class="stat-sep"></div>
+                <div class="stat-item">
+                    <div class="stat-num" data-count="20">0</div>
+                    <div class="stat-lbl">Cities</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-img-card">
+                <div class="prog-tag tag-orange">🤖 Robotics &amp; Coding</div>
+                <div class="prog-tag tag-blue">🧠 HOTS Program</div>
+                <div class="prog-tag tag-green">🎨 YPDP Program</div>
+                <div class="prog-tag tag-purple">🤖 AI Innovator</div>
+                <div class="learn-card">
+                    <div class="learn-icon">⚡</div>
+                    <div>
+                        <div class="learn-title">AI-Powered Learning</div>
+                        <div class="learn-sub">Hands-on real projects</div>
+                    </div>
+                </div>
+                <div class="learn-card learn-card2">
+                    <div class="learn-icon">🏆</div>
+                    <div>
+                        <div class="learn-title">Competition Ready</div>
+                        <div class="learn-sub">National & International</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TRUST LOGOS ===== -->
+    <section class="trust-section">
+        <div class="trust-inner">
+            <div class="trust-label">Trusted by 500+ Schools Across India</div>
+            <div class="trust-logos">
+                <div class="trust-logo-item">🏫 Delhi Public School</div>
+                <div class="trust-logo-item">🏫 Ryan International</div>
+                <div class="trust-logo-item">🏫 Kendriya Vidyalaya</div>
+                <div class="trust-logo-item">🏫 Amity International</div>
+                <div class="trust-logo-item">🏫 Podar International</div>
+                <div class="trust-logo-item">🏫 DAV Public School</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WHO WE SERVE ===== -->
+    <section class="audience-section">
+        <div class="audience-inner">
+            <div class="section-eyebrow">Who We Serve</div>
+            <h2 class="section-title">Built for Parents & Schools</h2>
+            <div class="audience-grid">
+                <div class="audience-card" onclick="startChat('parent')">
+                    <div class="audience-icon aud-parent">👨‍👩‍👧‍👦</div>
+                    <h3>For Parents</h3>
+                    <p>Give your child a competitive edge with structured STEM education. Programs for ages 6–15
+                        covering Coding, AI, Robotics & more.</p>
+                    <ul class="audience-list">
+                        <li>✅ Live interactive sessions</li>
+                        <li>✅ Real-time progress tracking</li>
+                        <li>✅ Expert-certified instructors</li>
+                        <li>✅ National competition access</li>
+                    </ul>
+                    <button class="audience-cta">Talk to WizBot →</button>
+                </div>
+                <div class="audience-divider">
+                    <div class="aud-div-line"></div>
+                    <div class="aud-div-or">OR</div>
+                    <div class="aud-div-line"></div>
+                </div>
+                <div class="audience-card" onclick="startChat('school')">
+                    <div class="audience-icon aud-school">🏫</div>
+                    <h3>For Schools</h3>
+                    <p>Transform your school into a future-ready institution with WizKlub's complete STEM lab setup and
+                        curriculum integration.</p>
+                    <ul class="audience-list">
+                        <li>✅ Complete STEM lab setup</li>
+                        <li>✅ AI + Coding curriculum</li>
+                        <li>✅ Teacher training & certification</li>
+                        <li>✅ Dedicated relationship manager</li>
+                    </ul>
+                    <button class="audience-cta school-cta">Partner with WizKlub →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROGRAMS ===== -->
+    <section class="programs" id="programs">
+        <div class="programs-inner">
+            <div class="section-eyebrow">Our Programs</div>
+            <h2 class="section-title">Empowering Young Minds to Grow and Shine</h2>
+            <p class="section-subtitle">Age-appropriate, curriculum-aligned programs that make learning fun and
+                career-ready</p>
+            <div class="programs-grid">
+
+                <div class="prog-card" id="prog-robotics">
+                    <div class="prog-card-top orange-top">
+                        <div class="prog-age">AGES 6–15</div>
+                        <div class="prog-icon">🤖</div>
+                    </div>
+                    <div class="prog-card-body">
+                        <h3>Robotics &amp; Coding Program</h3>
+                        <p class="prog-grade">For Grades 1 to 9</p>
+                        <p class="prog-desc">Integrated into school curriculum — students become future-career ready
+                            through hands-on activities and real-world projects.</p>
+                        <div class="prog-features">
+                            <span class="prog-feat">Python</span>
+                            <span class="prog-feat">Scratch</span>
+                            <span class="prog-feat">Hardware Kits</span>
+                        </div>
+                        <a href="#" class="prog-link" onclick="startChat('robotics')">Know more →</a>
+                    </div>
+                </div>
+
+                <div class="prog-card" id="prog-ypdp">
+                    <div class="prog-card-top blue-top">
+                        <div class="prog-age">GRADES 3–9</div>
+                        <div class="prog-icon">🎨</div>
+                    </div>
+                    <div class="prog-card-body">
+                        <h3>YPDP – Young Product Designer</h3>
+                        <p class="prog-grade">For Grades 3 to 9</p>
+                        <p class="prog-desc">Build a creator mindset through hands-on coding, design, and robotics. Kids
+                            create real tech products with a specially designed Hardware Kit.</p>
+                        <div class="prog-features">
+                            <span class="prog-feat">Design Thinking</span>
+                            <span class="prog-feat">Product Build</span>
+                            <span class="prog-feat">Coding</span>
+                        </div>
+                        <a href="#" class="prog-link" onclick="startChat('ypdp')">Know more →</a>
+                    </div>
+                </div>
+
+                <div class="prog-card" id="prog-hots">
+                    <div class="prog-card-top green-top">
+                        <div class="prog-age">GRADES 1–8</div>
+                        <div class="prog-icon">🧠</div>
+                    </div>
+                    <div class="prog-card-body">
+                        <h3>HOTS – Higher Order Thinking Skills</h3>
+                        <p class="prog-grade">For Grades 1 to 8</p>
+                        <p class="prog-desc">Strengthen critical thinking, logical reasoning, and problem-solving
+                            skills. Empowers learners to apply ideas to real-world challenges.</p>
+                        <div class="prog-features">
+                            <span class="prog-feat">Critical Thinking</span>
+                            <span class="prog-feat">Logic</span>
+                            <span class="prog-feat">Problem Solving</span>
+                        </div>
+                        <a href="#" class="prog-link" onclick="startChat('hots')">Know more →</a>
+                    </div>
+                </div>
+
+                <div class="prog-card prog-card-wide" id="prog-ai">
+                    <div class="prog-card-top purple-top">
+                        <div class="prog-age">GRADES 6–10</div>
+                        <div class="prog-icon">🤖</div>
+                    </div>
+                    <div class="prog-card-body">
+                        <h3>AI Innovator Program</h3>
+                        <p class="prog-grade">For Grades 6 to 10</p>
+                        <p class="prog-desc">Deep dive into Artificial Intelligence, Machine Learning, and Data Science.
+                            Build real AI models and projects that solve real-world problems.</p>
+                        <div class="prog-features">
+                            <span class="prog-feat">AI / ML</span>
+                            <span class="prog-feat">Data Science</span>
+                            <span class="prog-feat">Python</span>
+                            <span class="prog-feat">App Development</span>
+                        </div>
+                        <a href="#" class="prog-link" onclick="startChat('ai')">Know more →</a>
+                    </div>
+                </div>
+
+            </div>
+            <div class="programs-cta">
+                <button class="btn-primary" onclick="toggleChat()">💬 Ask WizBot to Find Best Program →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-section">
+        <div class="how-inner">
+            <div class="section-eyebrow">Simple & Fast</div>
+            <h2 class="section-title">Get Started in 3 Easy Steps</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <div class="step-icon">💬</div>
+                    <h3>Chat with WizBot</h3>
+                    <p>Tell WizBot about your child's age, interests and goals. Get instant personalized program
+                        recommendations.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <div class="step-icon">📅</div>
+                    <h3>Book FREE Demo</h3>
+                    <p>Schedule a 30-minute live demo session with a certified WizKlub educator at a time that suits
+                        you.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <div class="step-icon">🚀</div>
+                    <h3>Start Learning</h3>
+                    <p>Join your first live batch and watch your child build future-ready skills with hands-on projects
+                        and competitions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials" id="testimonials">
+        <div class="testimonials-inner">
+            <div class="section-eyebrow">Success Stories</div>
+            <h2 class="section-title">What Parents &amp; Schools Say</h2>
+            <div class="testimonials-grid">
+                <div class="testi-card">
+                    <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testi-text">"My 10-year-old built his first robot in 3 months! WizKlub's teaching
+                        methodology is unlike anything I've seen. He now talks about becoming an AI engineer!"</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">PS</div>
+                        <div>
+                            <div class="testi-name">Priya Sharma</div>
+                            <div class="testi-role">Parent, Bangalore</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card testi-featured">
+                    <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testi-text">"WizKlub's partnership transformed our school. The STEM lab is world-class,
+                        teachers are well-trained, and our students won 3 national competitions this year. Best
+                        investment for any school!"</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar testi-avatar-school">RM</div>
+                        <div>
+                            <div class="testi-name">Rahul Mehta, Principal</div>
+                            <div class="testi-role">Delhi Public School, Delhi</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testi-text">"The HOTS program completely changed how my daughter approaches problems. Her
+                        school grades improved and she thinks more creatively. WizKlub is a game-changer!"</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar">AN</div>
+                        <div>
+                            <div class="testi-name">Anita Nair</div>
+                            <div class="testi-role">Parent, Mumbai</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="pricing-section" id="pricing">
+        <div class="pricing-inner">
+            <div class="section-eyebrow">Simple Pricing</div>
+            <h2 class="section-title">Affordable Plans for Every Family</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Starter</div>
+                    <div class="pricing-price">₹999<span>/month</span></div>
+                    <div class="pricing-desc">Perfect to get started</div>
+                    <ul class="pricing-features">
+                        <li>✅ 2 live sessions/week</li>
+                        <li>✅ Recordings access</li>
+                        <li>✅ Progress dashboard</li>
+                        <li>✅ Doubt support</li>
+                    </ul>
+                    <button class="pricing-btn" onclick="toggleChat()">Get Started</button>
+                </div>
+                <div class="pricing-card pricing-popular">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-name">Pro</div>
+                    <div class="pricing-price">₹1,499<span>/month</span></div>
+                    <div class="pricing-desc">Best for dedicated learners</div>
+                    <ul class="pricing-features">
+                        <li>✅ Daily live sessions</li>
+                        <li>✅ All recordings + materials</li>
+                        <li>✅ Competition entries</li>
+                        <li>✅ Parent progress reports</li>
+                        <li>✅ 24/7 doubt support</li>
+                    </ul>
+                    <button class="pricing-btn pricing-btn-featured" onclick="toggleChat()">Book FREE Demo</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-name">Elite</div>
+                    <div class="pricing-price">₹1,999<span>/month</span></div>
+                    <div class="pricing-desc">Maximum potential unlocked</div>
+                    <ul class="pricing-features">
+                        <li>✅ 1-on-1 coaching sessions</li>
+                        <li>✅ Competition mentoring</li>
+                        <li>✅ International competitions</li>
+                        <li>✅ Dedicated mentor</li>
+                        <li>✅ Certificate of excellence</li>
+                    </ul>
+                    <button class="pricing-btn" onclick="toggleChat()">Get Started</button>
+                </div>
+            </div>
+            <div class="pricing-school">
+                <div class="school-pricing-card">
+                    <div class="school-pricing-icon">🏫</div>
+                    <div class="school-pricing-content">
+                        <h3>School Partnership Program</h3>
+                        <p>Custom pricing based on school size, requirements, and partnership model. Includes complete
+                            STEM lab setup, curriculum, and dedicated support team.</p>
+                    </div>
+                    <button class="pricing-btn school-pricing-btn" onclick="startChat('school')">Talk to Our Team
+                        →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="final-cta">
+        <div class="final-cta-inner">
+            <div class="final-cta-emoji">🎓</div>
+            <h2>Ready to Give Your Child a Head Start?</h2>
+            <p>Join over <strong>1 Lakh+ students</strong> already learning with WizKlub. Book your FREE demo session
+                today — no commitment needed.</p>
+            <div class="final-cta-actions">
+                <button class="btn-primary btn-large" onclick="toggleChat()">💬 Chat with WizBot — It's Free!</button>
+                <a href="tel:18008909044" class="btn-outline btn-large">📞 Call 1800-890-9044</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <div class="logo-mark">
+                    <span class="logo-w">W</span><span class="logo-rest">iz</span><span class="logo-k">K</span><span
+                        class="logo-rest2">lub</span>
+                </div>
+                <p>India's leading AI-powered STEM platform for children aged 6–15.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Programs</h4>
+                    <a href="#">Robotics &amp; Coding</a>
+                    <a href="#">YPDP Program</a>
+                    <a href="#">HOTS Program</a>
+                    <a href="#">AI Innovator</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Schools</h4>
+                    <a href="#">Partnership Program</a>
+                    <a href="#">STEM Lab Setup</a>
+                    <a href="#">Teacher Training</a>
+                    <a href="#">Curriculum Integration</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About WizKlub</a>
+                    <a href="#">Our Story</a>
+                    <a href="dashboard.html">📊 Lead Dashboard</a>
+                    <a href="#">Careers</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 WizKlub (Futurz Edtech Pvt. Ltd.) · All rights reserved.</span>
+            <span>📞 1800-890-9044 · hello@wizklub.com</span>
+        </div>
+    </footer>
+
+    <!-- ===== CHAT TRIGGER ===== -->
+    <div class="chat-trigger" id="chatTrigger" onclick="toggleChat()" role="button" aria-label="Open WizBot chat">
+        <div class="trigger-avatar">
+            <span class="trigger-emoji">🤖</span>
+        </div>
+        <div class="trigger-text">
+            <span class="trigger-label">Chat with WizBot</span>
+            <span class="trigger-sub">Typically replies instantly ✨</span>
+        </div>
+        <div class="trigger-badge" id="triggerBadge">1</div>
+    </div>
+
+    <!-- ===== CHAT WINDOW ===== -->
+    <div class="chat-window" id="chatWindow" role="dialog" aria-label="WizBot AI Chat">
+
+        <!-- Header -->
+        <div class="chat-header">
+
+            <div class="chat-header-left">
+                <div class="chat-bot-avatar">🤖</div>
+                <div class="chat-header-info">
+                    <div class="chat-bot-name">WizBot <span class="ai-badge">AI</span></div>
+                    <div class="chat-bot-status">
+                        <span class="status-dot" id="statusDot"></span>
+                        <span id="statusText">Connecting…</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-header-right">
+                <button class="hdr-btn" onclick="resetChat()" title="Start new conversation" aria-label="Reset chat">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <polyline points="23 4 23 10 17 10" />
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                    </svg>
+                </button>
+                <button class="hdr-btn" onclick="toggleChat()" title="Close chat" aria-label="Close chat">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+
+        <!-- Hidden tracking elements (used by JS for dashboard, invisible to users) -->
+        <div style="display:none">
+            <span id="progressBar"></span>
+            <span id="leadTracker"></span>
+            <span id="ltType"></span>
+            <span id="ltScore"></span>
+            <span id="ltCategory"></span>
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <!-- Typing indicator -->
+        <div class="typing-wrap" id="typingIndicator">
+            <div class="typing-avatar">🤖</div>
+            <div class="typing-bubble">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <!-- Input area -->
+        <div class="chat-bottom">
+            <div class="quick-replies" id="quickReplies"></div>
+            <div class="input-row">
+                <input type="text" id="userInput" class="chat-input" placeholder="Type a message…"
+                    onkeydown="handleKey(event)" autocomplete="off" aria-label="Chat input" />
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()" aria-label="Send message">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13" />
+                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                </button>
+            </div>
+            <div class="chat-footer-bar">
+                <span>Powered by <strong>WizKlub AI</strong> · Gemini</span>
+                <a href="dashboard.html" style="color:var(--wiz-orange);text-decoration:none;font-weight:600">📊
+                    Dashboard</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="chatbot.js"></script>
+    <script>
+        // ── Navbar scroll effect ──────────────────────────────────
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // ── Mobile menu ───────────────────────────────────────────
+        function toggleMobileMenu() {
+            document.body.classList.toggle('mobile-menu-open');
+        }
+
+        // ── Animated counters ─────────────────────────────────────
+        function animateCounter(el, target, suffix) {
+            const duration = 1800;
+            const steps = 60;
+            const stepVal = target / steps;
+            let current = 0;
+            const interval = setInterval(() => {
+                current += stepVal;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(interval);
+                }
+                const display = target >= 1000
+                    ? (target >= 100000 ? '1 Lakh+' : (Math.round(current / 100) * 100).toLocaleString('en-IN') + '+')
+                    : Math.round(current) + '+';
+                el.textContent = display;
+            }, duration / steps);
+        }
+
+        // Trigger counters when in view
+        const statNums = document.querySelectorAll('.stat-num[data-count]');
+        const obsOptions = { threshold: 0.5 };
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const el = e.target;
+                    animateCounter(el, parseInt(el.dataset.count), '+');
+                    obs.unobserve(el);
+                }
+            });
+        }, obsOptions);
+        statNums.forEach(el => obs.observe(el));
+    </script>
+</body>
+
+</html>

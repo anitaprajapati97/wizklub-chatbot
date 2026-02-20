@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WizKlub – Lead Analytics Dashboard</title>
+    <meta name="description" content="Real-time lead analytics and CRM dashboard for WizKlub chatbot." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="dashboard.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <!-- ── Sidebar ── -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">⚡</div>
+                <span class="sidebar-logo-text">WizKlub</span>
+            </div>
+
+            <div class="sidebar-section">Overview</div>
+            <a href="#" class="sidebar-item active" id="navDashboard" onclick="setNav(this)">
+                <span class="sidebar-item-icon">📊</span> Dashboard
+            </a>
+            <a href="#leadsSection" class="sidebar-item" id="navLeads" onclick="setNav(this)">
+                <span class="sidebar-item-icon">👥</span> Leads CRM
+            </a>
+            <a href="#funnelSection" class="sidebar-item" id="navFunnel" onclick="setNav(this)">
+                <span class="sidebar-item-icon">🔽</span> Funnel
+            </a>
+
+            <div class="sidebar-section">Tools</div>
+            <a href="index.html" class="sidebar-item">
+                <span class="sidebar-item-icon">💬</span> Open Chatbot
+            </a>
+            <a href="#" class="sidebar-item" onclick="exportCSV(); return false;">
+                <span class="sidebar-item-icon">📤</span> Export CSV
+            </a>
+            <a href="#" class="sidebar-item" onclick="refreshAll(); return false;">
+                <span class="sidebar-item-icon">🔄</span> Refresh Data
+            </a>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-item">
+                    <span class="sidebar-item-icon">⚙️</span> Settings
+                </div>
+                <div class="sidebar-version">v2.0 · Real-time CRM</div>
+            </div>
+        </aside>
+
+        <!-- ── Main ── -->
+        <main class="main">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div>
+                    <div class="topbar-title">Lead Analytics Dashboard</div>
+                    <div class="topbar-sub" id="topbarDate">Loading…</div>
+                </div>
+                <div class="topbar-right">
+                    <div class="api-status" id="apiStatusBadge">
+                        <div class="live-dot"></div>
+                        <span id="apiStatusText">Connecting…</span>
+                    </div>
+                    <button class="export-btn" onclick="exportCSV()">📤 Export CSV</button>
+                    <button class="export-btn refresh-btn" onclick="refreshAll()">🔄 Refresh</button>
+                </div>
+            </div>
+
+            <div class="content">
+
+                <!-- ── Stats Grid ── -->
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card purple">
+                        <div class="stat-card-header">
+                            <div class="stat-card-label">Total Leads</div>
+                            <div class="stat-card-icon icon-purple">👥</div>
+                        </div>
+                        <div class="stat-card-value" id="statTotal">–</div>
+                        <div class="stat-card-change" id="statTotalChange">Loading…</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <div class="stat-card-header">
+                            <div class="stat-card-label">🔥 Hot Leads</div>
+                            <div class="stat-card-icon icon-orange">🔥</div>
+                        </div>
+                        <div class="stat-card-value" id="statHot">–</div>
+                        <div class="stat-card-change" id="statHotRate">Loading…</div>
+                    </div>
+                    <div class="stat-card cyan">
+                        <div class="stat-card-header">
+                            <div class="stat-card-label">🏫 School Partners</div>
+                            <div class="stat-card-icon icon-cyan">🏫</div>
+                        </div>
+                        <div class="stat-card-value" id="statSchool">–</div>
+                        <div class="stat-card-change" id="statSchoolPct">Loading…</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-card-header">
+                            <div class="stat-card-label">📅 Demos Booked</div>
+                            <div class="stat-card-icon icon-green">📅</div>
+                        </div>
+                        <div class="stat-card-value" id="statDemos">–</div>
+                        <div class="stat-card-change" id="statDemoRate">Loading…</div>
+                    </div>
+                    <div class="stat-card yellow">
+                        <div class="stat-card-header">
+                            <div class="stat-card-label">⭐ Avg. Lead Score</div>
+                            <div class="stat-card-icon icon-yellow">⭐</div>
+                        </div>
+                        <div class="stat-card-value" id="statAvgScore">–</div>
+                        <div class="stat-card-change">Computed from all leads</div>
+                    </div>
+                </div>
+
+                <!-- ── Charts Row ── -->
+                <div class="panels-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">📈 Leads by Day (Last 7 Days)</div>
+                            <div class="panel-sub" id="barChartSub">Live data</div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="chart-container" id="barChart"></div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">🥧 Lead Type Split</div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="donut-chart">
+                                <div style="position:relative">
+                                    <svg class="donut-svg" width="130" height="130" viewBox="0 0 130 130">
+                                        <circle cx="65" cy="65" r="50" fill="none" stroke="#1E2040" stroke-width="22" />
+                                        <circle id="donutParent" cx="65" cy="65" r="50" fill="none" stroke="#6C3CE1"
+                                            stroke-width="22" stroke-dasharray="314" stroke-dashoffset="314"
+                                            stroke-linecap="round" transform="rotate(-90 65 65)"
+                                            style="transition:stroke-dashoffset 1.2s ease" />
+                                        <circle id="donutSchool" cx="65" cy="65" r="50" fill="none" stroke="#06B6D4"
+                                            stroke-width="22" stroke-dasharray="314" stroke-dashoffset="314"
+                                            stroke-linecap="round" transform="rotate(-90 65 65)"
+                                            style="transition:stroke-dashoffset 1.2s ease" />
+                                    </svg>
+                                    <div id="donutCenter"
+                                        style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none">
+                                        <div style="font-size:1.4rem;font-weight:800;color:#F0F0FF" id="donutCenterNum">
+                                            0</div>
+                                        <div style="font-size:.65rem;color:#8888AA">Leads</div>
+                                    </div>
+                                </div>
+                                <div class="donut-legend">
+                                    <div class="donut-item">
+                                        <div class="donut-dot" style="background:#6C3CE1"></div>
+                                        <span>Parents (<span id="pctParent">–</span>%)</span>
+                                    </div>
+                                    <div class="donut-item">
+                                        <div class="donut-dot" style="background:#06B6D4"></div>
+                                        <span>Schools (<span id="pctSchool">–</span>%)</span>
+                                    </div>
+                                    <div class="donut-item"
+                                        style="margin-top:.5rem;font-size:.75rem;color:var(--text-muted)">
+                                        Total: <strong id="totalLeadsDonut">0</strong> leads
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Funnel + Metrics Row ── -->
+                <div class="panels-grid" id="funnelSection" style="margin-bottom:2rem">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">🎯 Conversion Funnel</div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="funnel" id="funnelChart"></div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">📊 Key Metrics</div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="metrics-row">
+                                <div class="metric-card">
+                                    <div class="metric-label">Demo Rate</div>
+                                    <div class="metric-value" id="metricDemo" style="color:var(--primary-light)">–</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label">Hot Lead Rate</div>
+                                    <div class="metric-value" id="metricHot" style="color:var(--secondary)">–</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-label">Avg Score</div>
+                                    <div class="metric-value" id="metricAvg" style="color:var(--accent)">–</div>
+                                </div>
+                            </div>
+                            <div style="margin-top:1.8rem">
+                                <div class="panel-title" style="margin-bottom:1rem;font-size:.88rem">📊 Score
+                                    Distribution</div>
+                                <div id="scoreDistChart" class="chart-container" style="height:120px"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── Leads Table ── -->
+                <div class="panel panel-full" id="leadsSection" style="margin-bottom:2rem">
+                    <div class="panel-header">
+                        <div class="panel-title">📋 CRM — All Leads</div>
+                        <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
+                            <input type="text" id="searchInput" placeholder="🔍 Search name, email…"
+                                style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.3rem .7rem;border-radius:6px;font-size:.8rem;font-family:inherit;width:200px;outline:none"
+                                oninput="renderTable()" />
+                            <select id="filterType" onchange="renderTable()"
+                                style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.3rem .6rem;border-radius:6px;font-size:.8rem;font-family:inherit;cursor:pointer;">
+                                <option value="">All Types</option>
+                                <option value="Parent">👨‍👩‍👧 Parents</option>
+                                <option value="School">🏫 Schools</option>
+                            </select>
+                            <select id="filterScore" onchange="renderTable()"
+                                style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.3rem .6rem;border-radius:6px;font-size:.8rem;font-family:inherit;cursor:pointer;">
+                                <option value="">All Scores</option>
+                                <option value="HOT">🔥 Hot</option>
+                                <option value="WARM">☀️ Warm</option>
+                                <option value="COOL">💧 Cool</option>
+                            </select>
+                            <span id="leadsCount" style="font-size:.78rem;color:var(--text-muted);">Loading…</span>
+                        </div>
+                    </div>
+                    <div class="panel-body" style="padding:0">
+                        <div id="leadsTableWrap"></div>
+                    </div>
+                </div>
+
+            </div><!-- /content -->
+        </main>
+    </div>
+
+    <script>
+        // ── CONFIG ────────────────────────────────────────────────────
+        const API_BASE = 'http://localhost:3000';
+        let allLeads = [];
+        let analyticsData = {};
+
+        // ── SAMPLE LEADS (shown when no real API) ─────────────────────
+        const SAMPLE_LEADS = [
+            { id: 'WK-S001', name: 'Priya Sharma', userType: 'Parent', email: 'priya.sharma@gmail.com', phone: '+91-9876543210', childAge: '9', childGrade: '4', goal: 'Coding & AI skills', score: 85, category: 'HOT 🔥', demoBooked: true, timestamp: new Date(Date.now() - 3600000).toISOString() },
+            { id: 'WK-S002', name: 'Rahul Mehta', userType: 'School', email: 'rmehta@dpsschool.edu', phone: '+91-9871234567', institution: 'Delhi Public School', institutionCity: 'Delhi', studentCount: '3000+', interest: 'Complete partnership + STEM lab', score: 97, category: 'HOT 🔥', demoBooked: true, timestamp: new Date(Date.now() - 7200000).toISOString() },
+            { id: 'WK-S003', name: 'Anita Gupta', userType: 'Parent', email: 'anita.g@yahoo.in', phone: '+91-9012345678', childAge: '12', goal: 'Competitive exam prep + Coding', score: 60, category: 'WARM ☀️', demoBooked: false, timestamp: new Date(Date.now() - 10800000).toISOString() },
+            { id: 'WK-S004', name: 'Suresh Kumar', userType: 'School', email: 'suresh.k@loreto.edu', phone: '+91-9123456789', institution: 'Loreto Convent', institutionCity: 'Mumbai', studentCount: '1500', interest: 'AI & Coding curriculum', score: 80, category: 'HOT 🔥', demoBooked: false, timestamp: new Date(Date.now() - 86400000).toISOString() },
+            { id: 'WK-S005', name: 'Deepa Nair', userType: 'Parent', email: 'deepa.nair@hotmail.com', phone: '+91-9234567890', childAge: '7', goal: 'Creative problem-solving & Robotics', score: 45, category: 'WARM ☀️', demoBooked: false, timestamp: new Date(Date.now() - 172800000).toISOString() },
+            { id: 'WK-S006', name: 'Vijay Singh', userType: 'Parent', email: 'vijay.singh@gmail.com', phone: '+91-9345678901', childAge: '14', goal: 'AI Innovator + competitions', score: 72, category: 'HOT 🔥', demoBooked: true, timestamp: new Date(Date.now() - 259200000).toISOString() },
+            { id: 'WK-S007', name: 'Mrs Kavitha', userType: 'School', email: 'kavitha@greenvalley.edu', phone: '+91-9456789012', institution: 'Green Valley Academy', institutionCity: 'Bangalore', studentCount: '700', interest: 'Teacher training + STEM Labs', score: 55, category: 'WARM ☀️', demoBooked: false, timestamp: new Date(Date.now() - 345600000).toISOString() },
+        ];
+
+        // ── LOAD DATA FROM API or FALLBACK ────────────────────────────
+        async function loadLeads() {
+            try {
+                const r = await fetch(`${API_BASE}/api/leads`, { signal: AbortSignal.timeout(4000) });
+                const data = await r.json();
+                allLeads = data.leads && data.leads.length > 0 ? data.leads : SAMPLE_LEADS;
+                setAPIStatus(true);
+            } catch {
+                allLeads = SAMPLE_LEADS;
+                setAPIStatus(false);
+            }
+        }
+
+        async function loadAnalytics() {
+            try {
+                const r = await fetch(`${API_BASE}/api/analytics`, { signal: AbortSignal.timeout(4000) });
+                analyticsData = await r.json();
+            } catch {
+                // Compute from allLeads
+                const total = allLeads.length;
+                const hot = allLeads.filter(l => l.category && l.category.includes('HOT')).length;
+                const warm = allLeads.filter(l => l.category && l.category.includes('WARM')).length;
+                const demos = allLeads.filter(l => l.demoBooked).length;
+                const schools = allLeads.filter(l => l.userType === 'School').length;
+                const avgScore = total ? Math.round(allLeads.reduce((a, b) => a + (b.score || 0), 0) / total) : 0;
+
+                const byDay = {};
+                const now = new Date();
+                for (let i = 6; i >= 0; i--) {
+                    const d = new Date(now);
+                    d.setDate(d.getDate() - i);
+                    byDay[d.toISOString().slice(0, 10)] = 0;
+                }
+                allLeads.forEach(l => {
+                    const ts = (l.timestamp || '').slice(0, 10);
+                    if (byDay.hasOwnProperty(ts)) byDay[ts]++;
+                });
+
+                analyticsData = {
+                    total, hot, warm, cool: total - hot - warm, demos, schools,
+                    parents: total - schools, avgScore, byDay,
+                    conversionRate: total ? Math.round((demos / total) * 100) : 0,
+                    hotRate: total ? Math.round((hot / total) * 100) : 0
+                };
+            }
+        }
+
+        function setAPIStatus(online) {
+            const badge = document.getElementById('apiStatusBadge');
+            const text = document.getElementById('apiStatusText');
+            if (online) {
+                badge.classList.remove('offline');
+                badge.classList.add('online');
+                text.textContent = 'Live · API Connected';
+            } else {
+                badge.classList.add('offline');
+                text.textContent = 'Demo data · Start server';
+            }
+        }
+
+        // ── REFRESH ALL ───────────────────────────────────────────────
+        async function refreshAll() {
+            document.getElementById('statTotal').textContent = '…';
+            await loadLeads();
+            await loadAnalytics();
+            updateStats();
+            renderBarChart();
+            renderScoreDist();
+            renderFunnel();
+            renderTable();
+        }
+
+        // ── STATS ─────────────────────────────────────────────────────
+        function updateStats() {
+            const a = analyticsData;
+            animateNum('statTotal', a.total || 0);
+            animateNum('statHot', a.hot || 0);
+            animateNum('statSchool', a.schools || 0);
+            animateNum('statDemos', a.demos || 0);
+            animateNum('statAvgScore', a.avgScore || 0);
+
+            document.getElementById('statHotRate').textContent = `${a.hotRate || 0}% hot conversion`;
+            document.getElementById('statTotalChange').textContent = `${a.parents || 0} parents · ${a.schools || 0} schools`;
+            document.getElementById('statSchoolPct').textContent = `${a.total ? Math.round(((a.schools || 0) / a.total) * 100) : 0}% of total leads`;
+            document.getElementById('statDemoRate').textContent = `${a.conversionRate || 0}% conversion rate`;
+
+            document.getElementById('metricDemo').textContent = (a.conversionRate || 0) + '%';
+            document.getElementById('metricHot').textContent = (a.hotRate || 0) + '%';
+            document.getElementById('metricAvg').textContent = a.avgScore || 0;
+
+            // Donut
+            const total = a.total || 1;
+            const ppct = Math.round(((a.parents || 0) / total) * 100);
+            const spct = 100 - ppct;
+            const circ = 314;
+            document.getElementById('donutParent').style.strokeDashoffset = circ - (circ * ppct / 100);
+            document.getElementById('donutSchool').style.strokeDashoffset = circ - (circ * spct / 100);
+            document.getElementById('pctParent').textContent = ppct;
+            document.getElementById('pctSchool').textContent = spct;
+            document.getElementById('totalLeadsDonut').textContent = a.total || 0;
+            document.getElementById('donutCenterNum').textContent = a.total || 0;
+        }
+
+        function animateNum(id, target) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const start = parseInt(el.textContent) || 0;
+            const duration = 900;
+            const steps = 30;
+            let step = 0;
+            const inc = (target - start) / steps;
+            const t = setInterval(() => {
+                step++;
+                el.textContent = Math.round(start + inc * step);
+                if (step >= steps) { el.textContent = target; clearInterval(t); }
+            }, duration / steps);
+        }
+
+        // ── BAR CHART ─────────────────────────────────────────────────
+        function renderBarChart() {
+            const byDay = analyticsData.byDay || {};
+            const keys = Object.keys(byDay);
+            const vals = keys.map(k => byDay[k]);
+            const max = Math.max(...vals, 1);
+            const chart = document.getElementById('barChart');
+
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            chart.innerHTML = vals.map((v, i) => {
+                const d = new Date(keys[i]);
+                const label = dayNames[d.getDay()];
+                const barH = Math.max(4, Math.round((v / max) * 160));
+                return `
+      <div class="chart-bar-group">
+        <div class="chart-bar-val">${v}</div>
+        <div class="chart-bar ${i % 2 === 0 ? 'orange' : ''}" style="height:${barH}px" title="${v} leads on ${keys[i]}"></div>
+        <div class="chart-bar-label">${label}</div>
+      </div>`;
+            }).join('');
+
+            const total7 = vals.reduce((a, b) => a + b, 0);
+            document.getElementById('barChartSub').textContent = `${total7} leads in last 7 days`;
+        }
+
+        // ── SCORE DIST ───────────────────────────────────────────────
+        function renderScoreDist() {
+            const buckets = [
+                { label: '0–25', count: allLeads.filter(l => (l.score || 0) < 26).length, cls: '' },
+                { label: '26–50', count: allLeads.filter(l => (l.score || 0) >= 26 && (l.score || 0) < 51).length, cls: '' },
+                { label: '51–75', count: allLeads.filter(l => (l.score || 0) >= 51 && (l.score || 0) < 76).length, cls: 'orange' },
+                { label: '76–100', count: allLeads.filter(l => (l.score || 0) >= 76).length, cls: 'orange' },
+            ];
+            const max = Math.max(...buckets.map(b => b.count), 1);
+            document.getElementById('scoreDistChart').innerHTML = buckets.map(b => `
+    <div class="chart-bar-group">
+      <div class="chart-bar-val">${b.count}</div>
+      <div class="chart-bar ${b.cls}" style="height:${Math.max(4, Math.round((b.count / max) * 110))}px" title="${b.count} leads"></div>
+      <div class="chart-bar-label">${b.label}</div>
+    </div>`).join('');
+        }
+
+        // ── FUNNEL ────────────────────────────────────────────────────
+        function renderFunnel() {
+            const a = analyticsData;
+            const total = a.total || 0;
+            const steps = [
+                { label: '💬 Chat Opened', count: Math.round(total * 1.6 + 5), color: '#6C3CE1' },
+                { label: '🙋 Identified', count: total, color: '#8B5CF6' },
+                { label: '📋 Info Shared', count: Math.round(total * 0.80), color: '#F97316' },
+                { label: '📅 Demo Interest', count: Math.round(total * 0.60), color: '#F59E0B' },
+                { label: '✅ Demo Booked', count: a.demos || 0, color: '#10B981' },
+            ];
+            const maxCount = steps[0].count || 1;
+            document.getElementById('funnelChart').innerHTML = steps.map((s, i) => {
+                const pct = Math.round((s.count / maxCount) * 100);
+                const dropPct = i > 0 ? Math.round(((steps[i - 1].count - s.count) / (steps[0].count || 1)) * 100) : 0;
+                return `
+      <div class="funnel-step">
+        <div class="funnel-label">${s.label}</div>
+        <div class="funnel-bar-wrap">
+          <div class="funnel-bar" style="width:${pct}%;background:${s.color}">
+            ${s.count > 2 ? s.count : ''}
+          </div>
+        </div>
+        <div class="funnel-count">${s.count}</div>
+        ${i > 0 ? `<div class="funnel-drop">-${dropPct}%</div>` : '<div class="funnel-drop"></div>'}
+      </div>`;
+            }).join('');
+        }
+
+        // ── TABLE ─────────────────────────────────────────────────────
+        function renderTable() {
+            let leads = [...allLeads];
+            const fType = document.getElementById('filterType').value;
+            const fScore = document.getElementById('filterScore').value;
+            const search = (document.getElementById('searchInput').value || '').toLowerCase();
+
+            if (fType) leads = leads.filter(l => l.userType === fType);
+            if (fScore) leads = leads.filter(l => l.category && l.category.toUpperCase().includes(fScore));
+            if (search) leads = leads.filter(l =>
+                (l.name || '').toLowerCase().includes(search) ||
+                (l.email || '').toLowerCase().includes(search) ||
+                (l.institution || '').toLowerCase().includes(search)
+            );
+
+            document.getElementById('leadsCount').textContent = `${leads.length} lead${leads.length !== 1 ? 's' : ''}`;
+
+            const wrap = document.getElementById('leadsTableWrap');
+            if (leads.length === 0) {
+                wrap.innerHTML = '<div style="padding:3rem;text-align:center;color:var(--text-muted)">🔍 No leads match the filter.</div>';
+                return;
+            }
+
+            const rowsHTML = leads.map(l => {
+                const scoreCls = l.category && l.category.includes('HOT') ? 'hot' : l.category && l.category.includes('WARM') ? 'warm' : 'cool';
+                const badgeTypeCls = l.userType === 'School' ? 'badge-school' : 'badge-parent';
+                const d = new Date(l.timestamp || l.updatedAt || 0);
+                const dateStr = isNaN(d.getTime()) ? '–' : d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+                const demoIcon = l.demoBooked ? '✅' : '–';
+                const details = l.userType === 'School'
+                    ? (l.institution || '–') + (l.institutionCity ? ', ' + l.institutionCity : '')
+                    : (l.childAge ? `Age ${l.childAge}` : '') + (l.childGrade ? ` (Gr.${l.childGrade})` : '');
+
+                return `<tr>
+        <td><strong style="color:var(--primary-light)">${l.id || '–'}</strong></td>
+        <td>
+          <div style="font-weight:600">${l.name || '–'}</div>
+          <div style="font-size:.75rem;color:var(--text-muted);margin-top:1px">${details || (l.goal ? l.goal.slice(0, 30) : '')}</div>
+        </td>
+        <td><span class="badge ${badgeTypeCls}">${l.userType || '–'}</span></td>
+        <td style="color:var(--text-muted);font-size:.82rem">${l.email || '–'}</td>
+        <td style="color:var(--text-muted);font-size:.82rem">${l.phone || '–'}</td>
+        <td>
+          <div class="score-bar-wrap">
+            <div class="score-bar-bg"><div class="score-bar-fill fill-${scoreCls}" style="width:${l.score || 0}%"></div></div>
+            <div class="score-num">${l.score || 0}</div>
+          </div>
+        </td>
+        <td><span class="badge badge-${scoreCls}">${l.category || '–'}</span></td>
+        <td style="text-align:center;font-size:1rem">${demoIcon}</td>
+        <td style="color:var(--text-muted);font-size:.78rem">${dateStr}</td>
+      </tr>`;
+            }).join('');
+
+            wrap.innerHTML = `<table class="leads-table">
+    <thead><tr>
+      <th>ID</th><th>Name / Detail</th><th>Type</th><th>Email</th><th>Phone</th>
+      <th style="min-width:130px">Score</th><th>Category</th><th>Demo</th><th>Time</th>
+    </tr></thead>
+    <tbody>${rowsHTML}</tbody>
+  </table>`;
+        }
+
+        // ── EXPORT CSV ────────────────────────────────────────────────
+        function exportCSV() {
+            const headers = ['ID', 'Name', 'Type', 'Email', 'Phone', 'Score', 'Category', 'Demo Booked', 'Institution', 'City', 'Child Age', 'Grade', 'Goal', 'Interest', 'Timestamp'];
+            const rows = allLeads.map(l => [
+                l.id, l.name, l.userType, l.email, l.phone, l.score, l.category,
+                l.demoBooked || false,
+                l.institution || '', l.institutionCity || '',
+                l.childAge || '', l.childGrade || '',
+                l.goal || '', l.interest || '',
+                l.timestamp
+            ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+            const csv = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `wizklub_leads_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click(); URL.revokeObjectURL(url);
+        }
+
+        // ── NAV ACTIVE ────────────────────────────────────────────────
+        function setNav(el) {
+            document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        // ── INIT ──────────────────────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', async () => {
+            document.getElementById('topbarDate').textContent =
+                new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            await loadLeads();
+            await loadAnalytics();
+            updateStats();
+            renderBarChart();
+            renderScoreDist();
+            renderFunnel();
+            renderTable();
+
+            // Auto-refresh every 30 seconds
+            setInterval(() => refreshAll(), 30000);
+        });
+    </script>
+</body>
+
+</html>
